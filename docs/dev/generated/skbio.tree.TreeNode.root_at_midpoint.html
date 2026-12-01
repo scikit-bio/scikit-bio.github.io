@@ -871,9 +871,6 @@ the tree (False, default).</p>
 <dd class="field-odd"><dl class="simple">
 <dt>TreeError</dt><dd><p>If a tip ends up being the mid point.</p>
 </dd>
-<dt>LengthError</dt><dd><p>Midpoint rooting requires <cite>length</cite> and will raise (indirectly) if
-evaluated nodes don’t have length.</p>
-</dd>
 </dl>
 </dd>
 </dl>
@@ -886,6 +883,7 @@ evaluated nodes don’t have length.</p>
 </div>
 <p class="rubric">Notes</p>
 <p>The midpoint rooting (MPR) method was originally described in <a class="reference internal" href="#r6a26f27bdcf1-1" id="id1">[1]</a>.</p>
+<p>Branches without length are considered as zero-length in the calculation.</p>
 <p>Tree caches (see <a class="reference internal" href="skbio.tree.TreeNode.has_caches.html#skbio.tree.TreeNode.has_caches" title="skbio.tree.TreeNode.has_caches"><code class="xref py py-meth docutils literal notranslate"><span class="pre">details</span></code></a>) will not be retained in the
 returned tree. In in-place mode, they will be cleared prior to rerooting. In
 copying mode, they will not be copied to the new tree.</p>
