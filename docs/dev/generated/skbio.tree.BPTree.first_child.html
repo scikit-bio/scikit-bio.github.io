@@ -5,7 +5,7 @@
 
   <head>
     <meta charset="utf-8" />
-    <meta name="description" content="Position of the first (leftmost) child of a node." />
+    <meta name="description" content="Index of the first (leftmost) child of a node." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>skbio.tree.BPTree.first_child &#8212; scikit-bio 0.7.5-dev documentation</title>
@@ -784,18 +784,18 @@
 <h1>skbio.tree.BPTree.first_child<a class="headerlink" href="#skbio-tree-bptree-first-child" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="skbio.tree.BPTree.first_child">
-<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">first_child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L913"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.first_child" title="Link to this definition">#</a></dt>
-<dd><p>Position of the first (leftmost) child of a node.</p>
+<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">first_child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L896"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.first_child" title="Link to this definition">#</a></dt>
+<dd><p>Index of the first (leftmost) child of a node.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Position of the node to evaluate.</p>
+<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Index of the node to evaluate.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>int</dt><dd><p>Position of the first child of node <code class="docutils literal notranslate"><span class="pre">i</span></code>, or 0 if <code class="docutils literal notranslate"><span class="pre">i</span></code> is a tip
+<dt>int</dt><dd><p>Index of the first child of node <code class="docutils literal notranslate"><span class="pre">i</span></code>, or 0 if <code class="docutils literal notranslate"><span class="pre">i</span></code> is a tip
 (0 is the root, which can never be a child).</p>
 </dd>
 </dl>
@@ -809,8 +809,8 @@
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>Returns a position, not a node object. Corresponds to accessing
-<code class="docutils literal notranslate"><span class="pre">children[0]</span></code> on a
+<p>Returns an integer index into the parentheses bit array, not a node
+object. Corresponds to accessing <code class="docutils literal notranslate"><span class="pre">children[0]</span></code> on a
 <a class="reference internal" href="skbio.tree.TreeNode.html#skbio.tree.TreeNode" title="skbio.tree.TreeNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">TreeNode</span></code></a>.</p>
 </dd></dl>
 

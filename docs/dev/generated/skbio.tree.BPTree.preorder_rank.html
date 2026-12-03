@@ -784,18 +784,18 @@
 <h1>skbio.tree.BPTree.preorder_rank<a class="headerlink" href="#skbio-tree-bptree-preorder-rank" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="skbio.tree.BPTree.preorder_rank">
-<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">preorder_rank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1068"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.preorder_rank" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">preorder_rank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1051"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.preorder_rank" title="Link to this definition">#</a></dt>
 <dd><p>Preorder rank of a node.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Position of the node to evaluate.</p>
+<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Index of the node to evaluate.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>int</dt><dd><p>The rank of node <code class="docutils literal notranslate"><span class="pre">i</span></code> in a preorder traversal of the tree,
+<dt>int</dt><dd><p>The position of node <code class="docutils literal notranslate"><span class="pre">i</span></code> in a preorder traversal of the tree,
 counting from 1: the root’s rank is 1.</p>
 </dd>
 </dl>
@@ -809,9 +809,10 @@ counting from 1: the root’s rank is 1.</p>
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>Returns the node’s rank in preorder, an integer. This differs from
-<a class="reference internal" href="skbio.tree.TreeNode.preorder.html#skbio.tree.TreeNode.preorder" title="skbio.tree.TreeNode.preorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">preorder</span></code></a>, which yields the nodes of the
-tree in preorder. The inverse of <a class="reference internal" href="skbio.tree.BPTree.preorder_select.html#skbio.tree.BPTree.preorder_select" title="skbio.tree.BPTree.preorder_select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">preorder_select</span></code></a>.</p>
+<p>Returns the node’s integer position in preorder, not a node object.
+This differs from <a class="reference internal" href="skbio.tree.TreeNode.preorder.html#skbio.tree.TreeNode.preorder" title="skbio.tree.TreeNode.preorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">preorder</span></code></a>, which yields
+the nodes of the tree in preorder. The inverse of
+<a class="reference internal" href="skbio.tree.BPTree.preorder_select.html#skbio.tree.BPTree.preorder_select" title="skbio.tree.BPTree.preorder_select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">preorder_select</span></code></a>.</p>
 </dd></dl>
 
 </section>

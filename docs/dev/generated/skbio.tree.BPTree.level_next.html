@@ -5,7 +5,7 @@
 
   <head>
     <meta charset="utf-8" />
-    <meta name="description" content="Position of the next node at the same depth." />
+    <meta name="description" content="Index of the next node at the same depth." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>skbio.tree.BPTree.level_next &#8212; scikit-bio 0.7.5-dev documentation</title>
@@ -784,18 +784,18 @@
 <h1>skbio.tree.BPTree.level_next<a class="headerlink" href="#skbio-tree-bptree-level-next" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="skbio.tree.BPTree.level_next">
-<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">level_next</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1284"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.level_next" title="Link to this definition">#</a></dt>
-<dd><p>Position of the next node at the same depth.</p>
+<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">level_next</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1265"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.level_next" title="Link to this definition">#</a></dt>
+<dd><p>Index of the next node at the same depth.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Position of the node to evaluate.</p>
+<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Index of the node to evaluate.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>int</dt><dd><p>Position of the next node at the same depth as node <code class="docutils literal notranslate"><span class="pre">i</span></code>, or -1 if
+<dt>int</dt><dd><p>Index of the next node at the same depth as node <code class="docutils literal notranslate"><span class="pre">i</span></code>, or -1 if
 there is no such node.</p>
 </dd>
 </dl>
@@ -809,8 +809,8 @@ there is no such node.</p>
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>Returns a position, not a node object.
-<a class="reference internal" href="skbio.tree.TreeNode.levelorder.html#skbio.tree.TreeNode.levelorder" title="skbio.tree.TreeNode.levelorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">levelorder</span></code></a> traverses all nodes
+<p>Returns an integer index into the parentheses bit array, not a node
+object. <a class="reference internal" href="skbio.tree.TreeNode.levelorder.html#skbio.tree.TreeNode.levelorder" title="skbio.tree.TreeNode.levelorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">levelorder</span></code></a> traverses all nodes
 depth by depth.</p>
 </dd></dl>
 
