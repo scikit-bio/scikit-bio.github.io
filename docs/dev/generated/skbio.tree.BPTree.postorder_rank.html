@@ -784,18 +784,18 @@
 <h1>skbio.tree.BPTree.postorder_rank<a class="headerlink" href="#skbio-tree-bptree-postorder-rank" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="skbio.tree.BPTree.postorder_rank">
-<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">postorder_rank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1118"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.postorder_rank" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">postorder_rank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1134"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.postorder_rank" title="Link to this definition">#</a></dt>
 <dd><p>Postorder rank of a node.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Index of the node to evaluate.</p>
+<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Position of the node to evaluate.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>int</dt><dd><p>The position of node <code class="docutils literal notranslate"><span class="pre">i</span></code> in a postorder traversal of the tree,
+<dt>int</dt><dd><p>The rank of node <code class="docutils literal notranslate"><span class="pre">i</span></code> in a postorder traversal of the tree,
 counting from 1: the root’s rank is the number of nodes.</p>
 </dd>
 </dl>
@@ -809,10 +809,9 @@ counting from 1: the root’s rank is the number of nodes.</p>
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>Returns the node’s integer position in postorder, not a node object.
-This differs from <a class="reference internal" href="skbio.tree.TreeNode.postorder.html#skbio.tree.TreeNode.postorder" title="skbio.tree.TreeNode.postorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">postorder</span></code></a>, which yields
-the nodes of the tree in postorder. The inverse of
-<a class="reference internal" href="skbio.tree.BPTree.postorder_select.html#skbio.tree.BPTree.postorder_select" title="skbio.tree.BPTree.postorder_select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">postorder_select</span></code></a>.</p>
+<p>Returns the node’s rank in postorder, an integer. This differs from
+<a class="reference internal" href="skbio.tree.TreeNode.postorder.html#skbio.tree.TreeNode.postorder" title="skbio.tree.TreeNode.postorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">postorder</span></code></a>, which yields the nodes of the
+tree in postorder. The inverse of <a class="reference internal" href="skbio.tree.BPTree.postorder_select.html#skbio.tree.BPTree.postorder_select" title="skbio.tree.BPTree.postorder_select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">postorder_select</span></code></a>.</p>
 </dd></dl>
 
 </section>

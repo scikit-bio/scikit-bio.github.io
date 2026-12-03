@@ -5,7 +5,7 @@
 
   <head>
     <meta charset="utf-8" />
-    <meta name="description" content="Index of the deepest node descending from a node." />
+    <meta name="description" content="Position of the deepest node descending from a node." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>skbio.tree.BPTree.deepest_node &#8212; scikit-bio 0.7.5-dev documentation</title>
@@ -784,18 +784,19 @@
 <h1>skbio.tree.BPTree.deepest_node<a class="headerlink" href="#skbio-tree-bptree-deepest-node" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="skbio.tree.BPTree.deepest_node">
-<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">deepest_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1311"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.deepest_node" title="Link to this definition">#</a></dt>
-<dd><p>Index of the deepest node descending from a node.</p>
+<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">deepest_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1331"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.deepest_node" title="Link to this definition">#</a></dt>
+<dd><p>Position of the deepest node descending from a node.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Index of the node to evaluate.</p>
+<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Position of the node to evaluate.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>int</dt><dd><p>Index of the deepest (most distant) tip descending from node <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p>
+<dt>int</dt><dd><p>Position of the deepest (most distant) tip descending from node
+<code class="docutils literal notranslate"><span class="pre">i</span></code>.</p>
 </dd>
 </dl>
 </dd>
@@ -808,9 +809,9 @@
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>Returns an integer index into the parentheses bit array, not a node
-object. This is the tip that <a class="reference internal" href="skbio.tree.TreeNode.height.html#skbio.tree.TreeNode.height" title="skbio.tree.TreeNode.height"><code class="xref py py-meth docutils literal notranslate"><span class="pre">height</span></code></a>
-returns as the second element of its <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">tip)</span></code> result.</p>
+<p>Returns a position, not a node object. This is the tip that
+<a class="reference internal" href="skbio.tree.TreeNode.height.html#skbio.tree.TreeNode.height" title="skbio.tree.TreeNode.height"><code class="xref py py-meth docutils literal notranslate"><span class="pre">height</span></code></a> returns as the second element of
+its <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">tip)</span></code> result.</p>
 </dd></dl>
 
 </section>

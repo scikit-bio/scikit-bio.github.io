@@ -5,7 +5,7 @@
 
   <head>
     <meta charset="utf-8" />
-    <meta name="description" content="Test for Homogeneity of Multivariate Groups Disperisons." />
+    <meta name="description" content="Test for homogeneity of multivariate dispersions." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>skbio.stats.distance.permdisp &#8212; scikit-bio 0.7.5-dev documentation</title>
@@ -750,11 +750,10 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="skbio.stats.distance.permdisp">
 <span class="sig-prename descclassname"><span class="pre">skbio.stats.distance.</span></span><span class="sig-name descname"><span class="pre">permdisp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distmat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grouping</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'median'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">permutations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">999</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigh'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimensions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warn_neg_eigval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/stats/distance/_permdisp.py#L295"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.stats.distance.permdisp" title="Link to this definition">#</a></dt>
-<dd><p>Test for Homogeneity of Multivariate Groups Disperisons.</p>
-<p>PERMDISP is a multivariate analog of Levene’s test for homogeneity of multivariate
-variances. Distances are handled by reducing the original distances to principal
-coordinates. PERMDISP calculates an F-statistic to assess whether the dispersions
-between groups is significant.</p>
+<dd><p>Test for homogeneity of multivariate dispersions.</p>
+<p>PERMDISP is a multivariate analog of Levene’s test for equal variances. It uses
+principal coordinates to measure how far each sample lies from its own group
+center. An <em>F</em>-statistic compares the average of these distances across groups.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
@@ -781,20 +780,21 @@ allowed (they are ignored in the calculations).</p>
 Cannot be provided if <cite>grouping</cite> is 1-D <code class="docutils literal notranslate"><span class="pre">array_like</span></code>.</p>
 </dd>
 <dt><strong>test</strong><span class="classifier">{‘centroid’, ‘median’}, optional</span></dt><dd><p>Determines whether the analysis is done using centroid or spatial
-median (default).</p>
+median (default). See Notes for details.</p>
 </dd>
 <dt><strong>permutations</strong><span class="classifier">int, optional</span></dt><dd><p>Number of permutations to use when assessing statistical
 significance. Must be greater than or equal to zero. If zero,
 statistical significance calculations will be skipped and the p-value
 will be <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>.</p>
 </dd>
-<dt><strong>method</strong><span class="classifier">{‘eigh’, ‘fsvd’}, optional</span></dt><dd><p>Matrix decomposition method to use. Options are ‘eigh’ (eigendecomposition,
-default) and ‘fsvd’ (fast singular value decomposition). See
-<code class="xref py py-func docutils literal notranslate"><span class="pre">~skbio.stats.ordination.pcoa</span></code> for details. Not used if
-distmat is a OrdinationResults object.</p>
+<dt><strong>method</strong><span class="classifier">{‘eigh’, ‘fsvd’}, optional</span></dt><dd><p>Matrix decomposition method to use when <code class="docutils literal notranslate"><span class="pre">distmat</span></code> is a <code class="docutils literal notranslate"><span class="pre">DistanceMatrix</span></code>.
+Options are ‘eigh’ (eigendecomposition, default) and ‘fsvd’ (fast singular
+value decomposition). See <code class="xref py py-func docutils literal notranslate"><span class="pre">~skbio.stats.ordination.pcoa</span></code> for
+details.</p>
 </dd>
-<dt><strong>dimensions</strong><span class="classifier">int, optional</span></dt><dd><p>Dimensions to reduce the distance matrix to if using the <cite>fsvd</cite> method.
-Not used if the <cite>eigh</cite> method is being selected.</p>
+<dt><strong>dimensions</strong><span class="classifier">int, optional</span></dt><dd><p>Number of principal coordinates to retain from matrix decomposition. Default
+is 10. Use 0 to retain all coordinates or a positive integer up to the number
+of samples.</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.7.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">number_of_dimensions</span></code>. The old name is kept as an alias.</p>
 </div>
@@ -806,7 +806,8 @@ Not used if the <cite>eigh</cite> method is being selected.</p>
 </div>
 </dd>
 <dt><strong>warn_neg_eigval</strong><span class="classifier">bool or float, optional</span></dt><dd><p>Raise a warning if any negative eigenvalue of large magnitude is generated
-during PCoA. See <code class="xref py py-func docutils literal notranslate"><span class="pre">skbio.stats.ordination.pcoa</span></code> for details.</p>
+during matrix decomposition. See <code class="xref py py-func docutils literal notranslate"><span class="pre">skbio.stats.ordination.pcoa</span></code>
+for details.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.3.</span></p>
 </div>
@@ -863,10 +864,19 @@ the number of ids in distmat.</p>
 </dl>
 </div>
 <p class="rubric">Notes</p>
+<p>PERMDISP was originally introduced in <a class="reference internal" href="#r3b1907d8ea2e-1" id="id1">[1]</a>. This method is also available as
+<code class="docutils literal notranslate"><span class="pre">betadisper</span></code> in the R package vegan <a class="reference internal" href="#r3b1907d8ea2e-2" id="id2">[2]</a>.</p>
+<p>PERMDISP computes variances based on two types of tests, using either centroids or
+spatial medians, also commonly referred to as a geometric median. The spatial median
+is thought to yield a more robust test statistic, and this test is used by default.
+Spatial medians are computed using an iterative algorithm to find the optimally
+minimum point from all other points in a group while centroids are computed using a
+deterministic formula. As such the two different tests yield slightly different <em>F</em>
+statistics.</p>
+<p><strong>Performance</strong></p>
 <p>This function uses parallel computation for improved performance.
 See the <a class="reference internal" href="../performance.html#parallelization"><span class="std std-ref">parallelization guide</span></a> for information on
 controlling the number of threads used.</p>
-<p>This function uses Marti Anderson’s PERMDISP2 procedure.</p>
 <p>On a GPU-resident distance matrix with <code class="docutils literal notranslate"><span class="pre">engine='numba'</span></code>, the permutation
 loop runs in a fused GPU kernel, on CuPy or PyTorch matrices and on both
 CUDA and ROCm devices. PCoA returns its coordinates to the host either way,
@@ -880,8 +890,6 @@ retains more than 1024 dimensions.</p>
 <p>The significance of the results from this function will be the same as the
 results found in vegan’s betadisper, however due to floating point
 variability the F-statistic results may vary slightly.</p>
-<p>See <a class="reference internal" href="#r3b1907d8ea2e-1" id="id1">[1]</a> for the original method reference, as well as
-<code class="docutils literal notranslate"><span class="pre">vegan::betadisper</span></code>, available in R’s vegan package <a class="reference internal" href="#r3b1907d8ea2e-2" id="id2">[2]</a>.</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r3b1907d8ea2e-1" role="doc-biblioentry">
@@ -895,109 +903,61 @@ dispersions. Biometrics, 62(1), 245-253.</p>
 </div>
 </div>
 <p class="rubric">Examples</p>
-<p>Load a 6x6 distance matrix and grouping vector denoting 2 groups of objects:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistanceMatrix</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dm</span> <span class="o">=</span> <span class="n">DistanceMatrix</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span>    <span class="mf">0.5</span><span class="p">,</span>  <span class="mf">0.75</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.33</span><span class="p">],</span>
-<span class="gp">... </span>                      <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>    <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.33</span><span class="p">,</span> <span class="mf">0.77</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">],</span>
-<span class="gp">... </span>                      <span class="p">[</span><span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>    <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">],</span>
-<span class="gp">... </span>                      <span class="p">[</span><span class="mi">1</span><span class="p">,</span>    <span class="mf">0.33</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.88</span><span class="p">],</span>
-<span class="gp">... </span>                      <span class="p">[</span><span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.77</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.77</span><span class="p">],</span>
-<span class="gp">... </span>                      <span class="p">[</span><span class="mf">0.33</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.88</span><span class="p">,</span> <span class="mf">0.77</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
-<span class="gp">... </span>                      <span class="p">[</span><span class="s1">'s1'</span><span class="p">,</span> <span class="s1">'s2'</span><span class="p">,</span> <span class="s1">'s3'</span><span class="p">,</span> <span class="s1">'s4'</span><span class="p">,</span> <span class="s1">'s5'</span><span class="p">,</span> <span class="s1">'s6'</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">grouping</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'G1'</span><span class="p">,</span> <span class="s1">'G1'</span><span class="p">,</span> <span class="s1">'G1'</span><span class="p">,</span> <span class="s1">'G2'</span><span class="p">,</span> <span class="s1">'G2'</span><span class="p">,</span> <span class="s1">'G2'</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistanceMatrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio.stats.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">permdisp</span>
 </pre></div>
 </div>
-<p>This illustrative distance matrix is non-Euclidean. The examples below disable
-PCoA’s negative-eigenvalue warning to keep the focus on PERMDISP usage. This does
-not alter the results.</p>
-<p>Run PERMDISP using 99 permutations to calculate the p-value. The seed is to make
-the output deterministic. You may skip it if that’s not necessary.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio.stats.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">permdisp</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">permdisp</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="n">grouping</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">99</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-<span class="gp">... </span>         <span class="n">dimensions</span><span class="o">=</span><span class="n">dm</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-<span class="gp">... </span>         <span class="n">warn_neg_eigval</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<p>Imagine sampling soil from four forest sites and four desert sites. How much
+do microbial communities vary from site to site within each habitat? This
+synthetic matrix contains distances between the sites’ community profiles.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"f1"</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">,</span> <span class="s2">"f3"</span><span class="p">,</span> <span class="s2">"f4"</span><span class="p">,</span> <span class="s2">"d1"</span><span class="p">,</span> <span class="s2">"d2"</span><span class="p">,</span> <span class="s2">"d3"</span><span class="p">,</span> <span class="s2">"d4"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dm</span> <span class="o">=</span> <span class="n">DistanceMatrix</span><span class="p">([</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.042</span><span class="p">,</span> <span class="mf">0.051</span><span class="p">,</span> <span class="mf">0.024</span><span class="p">,</span> <span class="mf">0.447</span><span class="p">,</span> <span class="mf">0.333</span><span class="p">,</span> <span class="mf">0.529</span><span class="p">,</span> <span class="mf">0.406</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.042</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.037</span><span class="p">,</span> <span class="mf">0.065</span><span class="p">,</span> <span class="mf">0.414</span><span class="p">,</span> <span class="mf">0.348</span><span class="p">,</span> <span class="mf">0.535</span><span class="p">,</span> <span class="mf">0.445</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.051</span><span class="p">,</span> <span class="mf">0.037</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.062</span><span class="p">,</span> <span class="mf">0.445</span><span class="p">,</span> <span class="mf">0.380</span><span class="p">,</span> <span class="mf">0.497</span><span class="p">,</span> <span class="mf">0.454</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.024</span><span class="p">,</span> <span class="mf">0.065</span><span class="p">,</span> <span class="mf">0.062</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.471</span><span class="p">,</span> <span class="mf">0.340</span><span class="p">,</span> <span class="mf">0.515</span><span class="p">,</span> <span class="mf">0.392</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.447</span><span class="p">,</span> <span class="mf">0.414</span><span class="p">,</span> <span class="mf">0.445</span><span class="p">,</span> <span class="mf">0.471</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.447</span><span class="p">,</span> <span class="mf">0.900</span><span class="p">,</span> <span class="mf">0.723</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.333</span><span class="p">,</span> <span class="mf">0.348</span><span class="p">,</span> <span class="mf">0.380</span><span class="p">,</span> <span class="mf">0.340</span><span class="p">,</span> <span class="mf">0.447</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.847</span><span class="p">,</span> <span class="mf">0.306</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.529</span><span class="p">,</span> <span class="mf">0.535</span><span class="p">,</span> <span class="mf">0.497</span><span class="p">,</span> <span class="mf">0.515</span><span class="p">,</span> <span class="mf">0.900</span><span class="p">,</span> <span class="mf">0.847</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.767</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.406</span><span class="p">,</span> <span class="mf">0.445</span><span class="p">,</span> <span class="mf">0.454</span><span class="p">,</span> <span class="mf">0.392</span><span class="p">,</span> <span class="mf">0.723</span><span class="p">,</span> <span class="mf">0.306</span><span class="p">,</span> <span class="mf">0.767</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">],</span>
+<span class="gp">... </span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="n">ids</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The metadata table contains habitat labels of the samples.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">metadata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">{</span><span class="s2">"habitat"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"forest"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"desert"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">ids</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Run PERMDISP to measure spread around the center of each group. The permutation
+<em>p</em>-value provides evidence that one group has more site-to-site variation.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">permdisp</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">dm</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"habitat"</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">99</span><span class="p">,</span> <span class="n">dimensions</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span>
 <span class="go">method name               PERMDISP</span>
 <span class="go">test statistic name        F-value</span>
-<span class="go">sample size                      6</span>
+<span class="go">sample size                      8</span>
 <span class="go">number of groups                 2</span>
-<span class="go">test statistic             1.03296</span>
-<span class="go">p-value                       ...</span>
+<span class="go">test statistic            7.168732</span>
+<span class="go">p-value                       0.02</span>
 <span class="go">number of permutations          99</span>
 <span class="go">Name: PERMDISP results, dtype: object</span>
 </pre></div>
 </div>
-<p>The return value is a <code class="docutils literal notranslate"><span class="pre">pandas.Series</span></code> object containing the results of the
-statistical test.</p>
-<p>To suppress calculation of the p-value and only obtain the F statistic, specify
-zero permutations:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">permdisp</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="n">grouping</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">dimensions</span><span class="o">=</span><span class="n">dm</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-<span class="gp">... </span>         <span class="n">warn_neg_eigval</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">method name               PERMDISP</span>
-<span class="go">test statistic name        F-value</span>
-<span class="go">sample size                      6</span>
-<span class="go">number of groups                 2</span>
-<span class="go">test statistic             1.03296</span>
-<span class="go">p-value                        NaN</span>
-<span class="go">number of permutations           0</span>
-<span class="go">Name: PERMDISP results, dtype: object</span>
+<p>For a descriptive comparison, one may calculate the pairwise distances within each
+group in the original matrix. The result shows that microbial communities in forest
+plots are more similar to each other (smaller mean distance) than in desert plots.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">habitat</span><span class="p">,</span> <span class="n">samples</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"habitat"</span><span class="p">)</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="gp">... </span>    <span class="n">dists</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span><span class="o">.</span><span class="n">condensed_form</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">habitat</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">dists</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="go">desert: 0.665</span>
+<span class="go">forest: 0.047</span>
 </pre></div>
 </div>
-<p>PERMDISP computes variances based on two types of tests, using either
-centroids or spatial medians, also commonly referred to as a geometric
-median. The spatial median is thought to yield a more robust test
-statistic, and this test is used by default. Spatial medians are computed
-using an iterative algorithm to find the optimally minimum point from all
-other points in a group while centroids are computed using a deterministic
-formula. As such the two different tests yield slightly different F
-statistics.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">permdisp</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="n">grouping</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s1">'centroid'</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-<span class="gp">... </span>         <span class="n">dimensions</span><span class="o">=</span><span class="n">dm</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">warn_neg_eigval</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">method name               PERMDISP</span>
-<span class="go">test statistic name        F-value</span>
-<span class="go">sample size                      6</span>
-<span class="go">number of groups                 2</span>
-<span class="go">test statistic            3.670816</span>
-<span class="go">p-value                   0.285714</span>
-<span class="go">number of permutations           6</span>
-<span class="go">Name: PERMDISP results, dtype: object</span>
-</pre></div>
-</div>
-<p>You can also provide a <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> and a column denoting the
-grouping instead of a grouping vector. The following DataFrame’s
-Grouping column specifies the same grouping as the vector we used in the
-previous examples.:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
-<span class="gp">... </span>     <span class="p">{</span><span class="s1">'Grouping'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'s1'</span><span class="p">:</span> <span class="s1">'G1'</span><span class="p">,</span> <span class="s1">'s2'</span><span class="p">:</span> <span class="s1">'G1'</span><span class="p">,</span> <span class="s1">'s3'</span><span class="p">:</span> <span class="s1">'G1'</span><span class="p">,</span> <span class="s1">'s4'</span><span class="p">:</span> <span class="s1">'G2'</span><span class="p">,</span>
-<span class="gp">... </span>                   <span class="s1">'s5'</span><span class="p">:</span> <span class="s1">'G2'</span><span class="p">,</span> <span class="s1">'s6'</span><span class="p">:</span> <span class="s1">'G2'</span><span class="p">}})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">permdisp</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="s1">'Grouping'</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s1">'centroid'</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-<span class="gp">... </span>         <span class="n">dimensions</span><span class="o">=</span><span class="n">dm</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">warn_neg_eigval</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">method name               PERMDISP</span>
-<span class="go">test statistic name        F-value</span>
-<span class="go">sample size                      6</span>
-<span class="go">number of groups                 2</span>
-<span class="go">test statistic            3.670816</span>
-<span class="go">p-value                   0.285714</span>
-<span class="go">number of permutations           6</span>
-<span class="go">Name: PERMDISP results, dtype: object</span>
-</pre></div>
-</div>
-<p>Note that when providing a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>, the ordering of rows and/or
-columns does not affect the grouping vector that is extracted. The
-<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> must be indexed by the distance matrix IDs (i.e., the row
-labels must be distance matrix IDs).</p>
-<p>If IDs (rows) are present in the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> but not in the distance
-matrix, they are ignored. The previous example’s <code class="docutils literal notranslate"><span class="pre">s7</span></code> ID illustrates this
-behavior: note that even though the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> had 7 objects, only 6
-were used in the test (see the ‘Sample size’ row in the results above to
-confirm this). Thus, the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> can be a superset of the distance
-matrix IDs. Note that the reverse is not true: IDs in the distance matrix
-<em>must</em> be present in the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> or an error will be raised.</p>
-<p>PERMDISP should be used to determine whether the dispersions between the
-groups in your distance matrix are significantly separated.
-A non-significant test result indicates that group dispersions are similar
-to each other. PERMANOVA or ANOSIM should then be used in conjunction to
-determine whether clustering within groups is significant.</p>
+<p>One may also consider using <a class="reference internal" href="skbio.stats.distance.permanova.html#skbio.stats.distance.permanova" title="skbio.stats.distance.permanova"><code class="xref py py-func docutils literal notranslate"><span class="pre">permanova</span></code></a> to or <a class="reference internal" href="skbio.stats.distance.anosim.html#skbio.stats.distance.anosim" title="skbio.stats.distance.anosim"><code class="xref py py-func docutils literal notranslate"><span class="pre">anosim</span></code></a> test whether the
+habitats differ in typical community composition.</p>
 </dd></dl>
 
 </section>

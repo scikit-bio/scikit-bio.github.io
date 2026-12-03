@@ -899,6 +899,83 @@ algorithm for the principal component analysis of large data sets. SIAM
 Journal on Scientific computing, 33(5), 2580-2594.</p>
 </div>
 </div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistanceMatrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio.stats.ordination</span><span class="w"> </span><span class="kn">import</span> <span class="n">pcoa</span>
+</pre></div>
+</div>
+<p>A survey records which fish taxa are present in riffles and pools. We will use PCoA
+to explore whether sites with similar taxa are grouped by habitat. This synthetic
+matrix contains Jaccard distances between six sites. To calculate these distances
+from a presence-absence table, use <a class="reference internal" href="skbio.diversity.beta_diversity.html#skbio.diversity.beta_diversity" title="skbio.diversity.beta_diversity"><code class="xref py py-func docutils literal notranslate"><span class="pre">beta_diversity</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">metric=&quot;jaccard&quot;</span></code>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"R3"</span><span class="p">,</span> <span class="s2">"P1"</span><span class="p">,</span> <span class="s2">"P2"</span><span class="p">,</span> <span class="s2">"P3"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dm</span> <span class="o">=</span> <span class="n">DistanceMatrix</span><span class="p">([</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.200</span><span class="p">,</span> <span class="mf">0.500</span><span class="p">,</span> <span class="mf">0.875</span><span class="p">,</span> <span class="mf">1.000</span><span class="p">,</span> <span class="mf">0.714</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.200</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.333</span><span class="p">,</span> <span class="mf">0.889</span><span class="p">,</span> <span class="mf">1.000</span><span class="p">,</span> <span class="mf">0.750</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.500</span><span class="p">,</span> <span class="mf">0.333</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.889</span><span class="p">,</span> <span class="mf">1.000</span><span class="p">,</span> <span class="mf">0.750</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.875</span><span class="p">,</span> <span class="mf">0.889</span><span class="p">,</span> <span class="mf">0.889</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.200</span><span class="p">,</span> <span class="mf">0.333</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">1.000</span><span class="p">,</span> <span class="mf">1.000</span><span class="p">,</span> <span class="mf">1.000</span><span class="p">,</span> <span class="mf">0.200</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.500</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.714</span><span class="p">,</span> <span class="mf">0.750</span><span class="p">,</span> <span class="mf">0.750</span><span class="p">,</span> <span class="mf">0.333</span><span class="p">,</span> <span class="mf">0.500</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">],</span>
+<span class="gp">... </span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="n">ids</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Run PCoA.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ordination</span> <span class="o">=</span> <span class="n">pcoa</span><span class="p">(</span><span class="n">dm</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">samples</span></code> table has one row per sample (site) and one column per axis.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ordination</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">      PC1    PC2    PC3    PC4    PC5  PC6</span>
+<span class="go">R1 -0.402  0.220  0.032 -0.010  0.007  0.0</span>
+<span class="go">R2 -0.440  0.032  0.079  0.015 -0.010  0.0</span>
+<span class="go">R3 -0.398 -0.275 -0.041 -0.007  0.004  0.0</span>
+<span class="go">P1  0.443  0.001  0.015 -0.057 -0.003  0.0</span>
+<span class="go">P2  0.555 -0.042  0.145  0.035  0.003  0.0</span>
+<span class="go">P3  0.242  0.065 -0.230  0.024 -0.001  0.0</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An axis can flip sign across implementations but the distances between samples
+are usually preserved.</p>
+</div>
+<p>The first two axes account for about 93% of the variation represented by the
+ordination, so they provide a useful two-dimensional view of these
+dissimilarities.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">coordinates</span> <span class="o">=</span> <span class="n">ordination</span><span class="o">.</span><span class="n">samples</span><span class="p">[[</span><span class="s2">"PC1"</span><span class="p">,</span> <span class="s2">"PC2"</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">percent</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">ordination</span><span class="o">.</span><span class="n">proportion_explained</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">coordinates</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">percent</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">PC1    83.1</span>
+<span class="go">PC2    10.1</span>
+<span class="go">dtype: float64</span>
+</pre></div>
+</div>
+<p>Sites that appear close together in this view tend to share a larger fraction of
+their taxa. For example, compare the distance from riffle <code class="docutils literal notranslate"><span class="pre">R1</span></code> to another riffle
+(<code class="docutils literal notranslate"><span class="pre">R2</span></code>) and to a pool (<code class="docutils literal notranslate"><span class="pre">P1</span></code>) using the first two coordinates.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">offsets</span> <span class="o">=</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"P1"</span><span class="p">]]</span> <span class="o">-</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"R1"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">offsets</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">R2    0.19</span>
+<span class="go">P1    0.87</span>
+<span class="go">dtype: float64</span>
+</pre></div>
+</div>
+<p>With Matplotlib installed, use site metadata to color a scatter plot by habitat and
+label the axes with their proportions of variation explained.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">metadata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"habitat"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"riffle"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"pool"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">ids</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fig</span> <span class="o">=</span> <span class="n">ordination</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">metadata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"habitat"</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Set1"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">axis_labels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">axis</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%)"</span> <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">percent</span><span class="o">.</span><span class="n">items</span><span class="p">()],</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fig</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The riffle and pool sites separate along PC1 in this example, suggesting that
+the taxa detected differ by habitat. To test for a group difference, use
+<a class="reference internal" href="skbio.stats.distance.permanova.html#skbio.stats.distance.permanova" title="skbio.stats.distance.permanova"><code class="xref py py-func docutils literal notranslate"><span class="pre">permanova</span></code></a> with the original distance matrix and
+habitat labels.</p>
 </dd></dl>
 
 </section>

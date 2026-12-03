@@ -769,7 +769,7 @@ variance, defined in <a class="reference internal" href="#rf45214b43870-1" id="i
 <span class="math notranslate nohighlight">\({SS}_{within}\)</span> divided by their corresponding degrees of freedom, where
 <span class="math notranslate nohighlight">\(n\)</span> is the number of distinct objects and <span class="math notranslate nohighlight">\(g\)</span> is the number of groups.</p>
 <p>Statistical significance is assessed via a permutation test. Objects in the distance
-matrix are assigned to groups (<cite>grouping</cite>) based on a categorical factor. This
+matrix are assigned to groups (<code class="docutils literal notranslate"><span class="pre">grouping</span></code>) based on a categorical factor. This
 assignment of groups is permuted a number of times (controlled via <cite>permutations</cite>),
 and a pseudo-<cite>F</cite> statistic is computed for each permutation. Under the null
 hypothesis that the groupings of objects have no effect on the distribution of
@@ -830,7 +830,7 @@ installed, otherwise Cython. See <a class="reference internal" href="../performa
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="skbio.stats.distance.anosim.html#skbio.stats.distance.anosim" title="skbio.stats.distance.anosim"><code class="xref py py-obj docutils literal notranslate"><span class="pre">anosim</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="skbio.stats.distance.permdisp.html#skbio.stats.distance.permdisp" title="skbio.stats.distance.permdisp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">permdisp</span></code></a></dt><dd></dd>
 <dt><a class="reference external" href="https://www.statsmodels.org/stable/generated/statsmodels.multivariate.manova.MANOVA.html#statsmodels.multivariate.manova.MANOVA" title="(in statsmodels 0.15.0 v0.15.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">statsmodels.multivariate.manova.MANOVA</span></code></a></dt><dd></dd>
 <dt><a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html#scipy.stats.permutation_test" title="(in SciPy v1.18.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scipy.stats.permutation_test</span></code></a></dt><dd></dd>
 </dl>
@@ -864,8 +864,9 @@ installed, otherwise Cython. See <a class="reference internal" href="../performa
 </tbody>
 </table>
 </div>
-<p>See <a class="reference internal" href="#rf45214b43870-1" id="id2">[1]</a> for the original method reference, as well as <code class="docutils literal notranslate"><span class="pre">vegan::adonis</span></code>,
-available in R’s vegan package <a class="reference internal" href="#rf45214b43870-2" id="id3">[2]</a>.</p>
+<p>PERMANOVA was originally introduced in <a class="reference internal" href="#rf45214b43870-1" id="id2">[1]</a>. This method is also available as
+<code class="docutils literal notranslate"><span class="pre">adonis2</span></code> in the R package vegan <a class="reference internal" href="#rf45214b43870-2" id="id3">[2]</a>.</p>
+<p><strong>Statistics</strong></p>
 <p>The precision of the <cite>p</cite>-value is dependent on the number of permutations. The
 default precision is <span class="math notranslate nohighlight">\(0.001=1/(1+999)\)</span> from the default value
 <code class="docutils literal notranslate"><span class="pre">permutations=999</span></code>. The unpermuted grouping always contributes the first
@@ -876,7 +877,7 @@ permutations should be performed for a confidence level of 0.05, and
 5000 permutations should be performed for a confidence level of 0.01. The
 <cite>p</cite>-value will be <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> if <code class="docutils literal notranslate"><span class="pre">permutations</span></code> is zero.</p>
 <p>A related statistic reported by some implementations (such as
-<code class="docutils literal notranslate"><span class="pre">vegan::adonis</span></code>) is the <span class="math notranslate nohighlight">\(R^2\)</span> value, which describes the proportion
+<code class="docutils literal notranslate"><span class="pre">vegan::adonis2</span></code>) is the <span class="math notranslate nohighlight">\(R^2\)</span> value, which describes the proportion
 of variance in the data explained by the grouping:</p>
 <div class="math notranslate nohighlight">
 \[R^2 = \frac{{SS}_{between}}{{SS}_{total}}\]</div>
@@ -886,6 +887,12 @@ outputs using the following formula:</p>
 \[R^2 = \frac{1}{1 + \frac{n - g}{(g - 1)F}}\]</div>
 <p>where <span class="math notranslate nohighlight">\(F\)</span> is the pseudo-<cite>F</cite> statistic, <span class="math notranslate nohighlight">\(n\)</span> is the number of
 objects, and <span class="math notranslate nohighlight">\(g\)</span> is the number of groups.</p>
+<p>PERMANOVA assesses differences in group locations (centroids) in the space
+defined by the distance matrix. Unequal within-group dispersion can affect the
+result, especially when group sizes differ. Use <a class="reference internal" href="skbio.stats.distance.permdisp.html#skbio.stats.distance.permdisp" title="skbio.stats.distance.permdisp"><code class="xref py py-func docutils literal notranslate"><span class="pre">permdisp</span></code></a> to test for
+differences in dispersion. A non-significant PERMDISP result means the data
+provide limited evidence of unequal dispersion, providing additional evidence of
+true group location differences.</p>
 <p><strong>Performance</strong></p>
 <p>This function uses parallel computation for improved performance. See the
 <a class="reference internal" href="../performance.html#parallelization"><span class="std std-ref">parallelization guide</span></a> for information on controlling the
@@ -920,8 +927,66 @@ analysis of variance.” Austral Ecology 26.1 (2001): 32-46.</p>
 </div>
 </div>
 <p class="rubric">Examples</p>
-<p>See <a class="reference internal" href="skbio.stats.distance.anosim.html#skbio.stats.distance.anosim" title="skbio.stats.distance.anosim"><code class="xref py py-mod docutils literal notranslate"><span class="pre">skbio.stats.distance.anosim</span></code></a> for usage examples (both functions
-provide similar interfaces).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistanceMatrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio.stats.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">permanova</span>
+</pre></div>
+</div>
+<p>The following synthetic dataset consists of eight soil microbiome samples collected
+from two habitats, and the goal is to assess whether community compositions differ
+by habitat. To begin with, we need a pairwise distance matrix between samples. It
+can be computed from a sample-by-feature table using
+<a class="reference internal" href="skbio.diversity.beta_diversity.html#skbio.diversity.beta_diversity" title="skbio.diversity.beta_diversity"><code class="xref py py-func docutils literal notranslate"><span class="pre">beta_diversity</span></code></a>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"f1"</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">,</span> <span class="s2">"f3"</span><span class="p">,</span> <span class="s2">"f4"</span><span class="p">,</span> <span class="s2">"d1"</span><span class="p">,</span> <span class="s2">"d2"</span><span class="p">,</span> <span class="s2">"d3"</span><span class="p">,</span> <span class="s2">"d4"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dm</span> <span class="o">=</span> <span class="n">DistanceMatrix</span><span class="p">([</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.14</span><span class="p">,</span> <span class="mf">0.14</span><span class="p">,</span> <span class="mf">0.36</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.36</span><span class="p">,</span> <span class="mf">0.24</span><span class="p">,</span> <span class="mf">0.41</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.14</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.38</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">,</span> <span class="mf">0.43</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.14</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.38</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.36</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.07</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.36</span><span class="p">,</span> <span class="mf">0.38</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.24</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">,</span> <span class="mf">0.38</span><span class="p">,</span> <span class="mf">0.07</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.17</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.41</span><span class="p">,</span> <span class="mf">0.43</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.17</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">],</span>
+<span class="gp">... </span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="n">ids</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>And a metadata table storing habitat labels of the samples.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">metadata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">{</span><span class="s2">"habitat"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"forest"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"desert"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">ids</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+<p>PERMANOVA calculates the observed pseudo-<cite>F</cite> statistic from the original habitat
+labels. It then compares the observed statistic with those calculated after
+shuffling the habitat labels to obtain a permutation <cite>p</cite>-value. In this example,
+the <cite>p</cite>-value provides evidence that community composition differs by habitat.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">permanova</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"habitat"</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">999</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span>
+<span class="go">method name               PERMANOVA</span>
+<span class="go">test statistic name        pseudo-F</span>
+<span class="go">sample size                       8</span>
+<span class="go">number of groups                  2</span>
+<span class="go">test statistic            18.043325</span>
+<span class="go">p-value                       0.028</span>
+<span class="go">number of permutations          999</span>
+<span class="go">Name: PERMANOVA results, dtype: object</span>
+</pre></div>
+</div>
+<p>To quantify the size of the difference, one can use pseudo-<cite>F</cite>, sample size, and
+number of groups to calculate <span class="math notranslate nohighlight">\(R^2\)</span>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"test statistic"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"sample size"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"number of groups"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r_squared</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">f</span> <span class="o">/</span> <span class="p">((</span><span class="n">g</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">f</span> <span class="o">+</span> <span class="n">n</span> <span class="o">-</span> <span class="n">g</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r_squared</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="go">0.75</span>
+</pre></div>
+</div>
+<p>Therefore, habitat accounts for about 75% of the variation in the observed
+dissimilarities between samples.</p>
+<p>Given the significant result, one may consider performing <a class="reference internal" href="skbio.stats.distance.permdisp.html#skbio.stats.distance.permdisp" title="skbio.stats.distance.permdisp"><code class="xref py py-func docutils literal notranslate"><span class="pre">permdisp</span></code></a> with
+the sample distance matrix and habitat labels to assess whether communities vary
+more in one habitat than in the other.</p>
 </dd></dl>
 
 </section>
