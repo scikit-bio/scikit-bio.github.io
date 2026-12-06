@@ -78,7 +78,7 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="skbio.tree.gme" href="skbio.tree.gme.html" />
+    <link rel="next" title="skbio.tree.bionj" href="skbio.tree.bionj.html" />
     <link rel="prev" title="skbio.tree.upgma" href="skbio.tree.upgma.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -659,6 +659,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="skbio.tree.upgma.html">skbio.tree.upgma</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">skbio.tree.nj</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skbio.tree.bionj.html">skbio.tree.bionj</a></li>
 <li class="toctree-l1"><a class="reference internal" href="skbio.tree.gme.html">skbio.tree.gme</a></li>
 <li class="toctree-l1"><a class="reference internal" href="skbio.tree.bme.html">skbio.tree.bme</a></li>
 </ul>
@@ -742,7 +743,7 @@
 <h1>skbio.tree.nj<a class="headerlink" href="#skbio-tree-nj" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="skbio.tree.nj">
-<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">nj</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result_constructor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_nj.py#L19"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.nj" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">nj</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result_constructor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_nj.py#L195"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.nj" title="Link to this definition">#</a></dt>
 <dd><p>Perform neighbor joining (NJ) for phylogenetic reconstruction.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -762,9 +763,26 @@ future release.</p>
 </div>
 </dd>
 <dt><strong>inplace</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, the input distance matrix will be manipulated in-place to reduce
-memory consumption, at the cost of losing the original data. Default is False.</p>
+memory consumption, at the cost of losing the original data. If <code class="docutils literal notranslate"><span class="pre">dm</span></code> is
+stored in condensed form or has a non-contiguous memory layout that
+cannot be viewed as row-contiguous, a contiguous working copy is created
+and the caller’s buffer is not modified. Default is False.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.3.</span></p>
+</div>
+</dd>
+<dt><strong>engine</strong><span class="classifier">{‘cython’, ‘numba’, ‘fast’}, optional</span></dt><dd><p>Compute engine for agglomeration (minimum-Q search and matrix reduction).
+If None (default), use the global <code class="docutils literal notranslate"><span class="pre">compute_engine</span></code> setting (default
+<code class="docutils literal notranslate"><span class="pre">'cython'</span></code>). On NumPy-backed and CPU-resident PyTorch matrices,
+<code class="docutils literal notranslate"><span class="pre">'fast'</span></code> selects Cython when OpenMP multithreading is available,
+otherwise Numba if installed, otherwise Cython. On GPU-resident PyTorch
+or CuPy matrices, <code class="docutils literal notranslate"><span class="pre">'numba'</span></code> (and <code class="docutils literal notranslate"><span class="pre">'fast'</span></code> when Numba GPU support is
+installed) runs fused CUDA/HIP kernels on the device without allocating a
+full Q-matrix, falling back to the array-API path when unavailable;
+<code class="docutils literal notranslate"><span class="pre">'cython'</span></code> uses the array-API path directly on the input device. See
+<a class="reference internal" href="../performance.html#compute-engines"><span class="std std-ref">Compute engines</span></a> for details.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.7.5.</span></p>
 </div>
 </dd>
 </dl>
@@ -778,6 +796,24 @@ from the previous version in root placement, node ordering, and the numeric
 precision of branch lengths. However, the overall tree topology and branch
 lengths should remain the same.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 0.7.5: </span>The minimum-Q search and active-matrix reduction are parallelized using
+OpenMP (or Numba when <code class="docutils literal notranslate"><span class="pre">engine='numba'</span></code>) where available, with results
+identical to the serial computation. The hidden <code class="docutils literal notranslate"><span class="pre">parallel</span></code> parameter
+controls when parallelization is used. Added <code class="docutils literal notranslate"><span class="pre">engine</span></code> selection,
+PyTorch and CuPy array-API support, and fused Numba CUDA/HIP GPU kernels.</p>
+</div>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">dm</span></code> has fewer than three taxa, or if <code class="docutils literal notranslate"><span class="pre">engine</span></code> is invalid.</p>
+</dd>
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">dm</span></code> uses an unsupported array backend (only NumPy, PyTorch, and
+CuPy are supported).</p>
+</dd>
+<dt>ImportError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">engine='numba'</span></code> is requested when Numba is not installed.</p>
 </dd>
 </dl>
 </dd>
@@ -785,19 +821,45 @@ lengths should remain the same.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
+<dt><a class="reference internal" href="skbio.tree.bionj.html#skbio.tree.bionj" title="skbio.tree.bionj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bionj</span></code></a></dt><dd></dd>
 <dt><a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bme</span></code></a></dt><dd></dd>
 <dt><a class="reference internal" href="skbio.tree.upgma.html#skbio.tree.upgma" title="skbio.tree.upgma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">upgma</span></code></a></dt><dd></dd>
 <dt><a class="reference internal" href="skbio.tree.TreeNode.root_at_midpoint.html#skbio.tree.TreeNode.root_at_midpoint" title="skbio.tree.TreeNode.root_at_midpoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TreeNode.root_at_midpoint</span></code></a></dt><dd></dd>
 </dl>
 </div>
 <p class="rubric">Notes</p>
+<p>This function supports the <a class="reference external" href="https://data-apis.org/array-api/latest/">Python array API standard</a>. Compatible array backends:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Backend</p></th>
+<th class="head"><p>CPU</p></th>
+<th class="head"><p>GPU</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NumPy</p></td>
+<td><p>✓</p></td>
+<td><p>n/a</p></td>
+</tr>
+<tr class="row-odd"><td><p>PyTorch</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-even"><td><p>CuPy</p></td>
+<td><p>n/a</p></td>
+<td><p>✓</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>Neighbor joining (NJ) was initially described by Saitou and Nei (1987) <a class="reference internal" href="#r7def033fcc8e-1" id="id1">[1]</a>. It is
 a simple and efficient agglomerative clustering method that builds a phylogenetic
 tree based on a distance matrix.</p>
 <p>This function implements the canonical NJ method. The algorithm has been optimized
 to improve efficiency, but no heuristic was involved to further accelerate it at
-the cost of accuracy. Therefore, one is guaranteed to obtain an optimal tree. The
-algorithm is <em>O</em>(<em>n</em><sup>3</sup>) in time and <em>O</em>(<em>n</em><sup>2</sup>) in space.</p>
+the cost of accuracy. Therefore, one is guaranteed to obtain the exact canonical
+NJ tree. The algorithm is <em>O</em>(<em>n</em><sup>3</sup>) in time and <em>O</em>(<em>n</em><sup>2</sup>) in
+space.</p>
 <p>NJ generates an <strong>unrooted</strong> tree with varying tip heights. This contrasts UPGMA
 (<a class="reference internal" href="skbio.tree.upgma.html#skbio.tree.upgma" title="skbio.tree.upgma"><code class="xref py py-func docutils literal notranslate"><span class="pre">upgma</span></code></a>), which always produces ultrametric trees. One may subsequently use
 choice of strategies such as midpoint rooting (<a class="reference internal" href="skbio.tree.TreeNode.root_at_midpoint.html#skbio.tree.TreeNode.root_at_midpoint" title="skbio.tree.TreeNode.root_at_midpoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">root_at_midpoint</span></code></a>)
@@ -813,6 +875,20 @@ default, but this behavior can be disabled by setting <code class="docutils lite
 of its biological relevance and limitations <a class="reference internal" href="#r7def033fcc8e-2" id="id2">[2]</a>. They proved that NJ is a greedy
 heuristic to the balanced minimum evolution (BME) problem. An alternative heuristic
 solution to this problem is provided by <a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-func docutils literal notranslate"><span class="pre">bme</span></code></a>.</p>
+<p><strong>Parallelization</strong></p>
+<p>This function utilizes parallelization to improve efficiency. By default, it
+parallelizes the minimum-Q search and matrix reduction when the number of
+remaining clusters is at least 256, an empirically determined threshold that
+can be modified by setting the hidden parameter <code class="docutils literal notranslate"><span class="pre">parallel</span></code> (e.g.,
+<code class="docutils literal notranslate"><span class="pre">parallel=1000</span></code>). Setting it to <code class="docutils literal notranslate"><span class="pre">True</span></code> always enables parallelization
+regardless of problem size. Setting it to <code class="docutils literal notranslate"><span class="pre">False</span></code> disables parallelization
+completely. For the Cython engine, parallelization requires scikit-bio to be
+built with OpenMP and more than one thread to be available (controlled via
+<code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code>); for the Numba engine, thread count is controlled via
+<code class="docutils literal notranslate"><span class="pre">NUMBA_NUM_THREADS</span></code>. When only one thread is available, the computation
+silently runs serially with the identical result.
+See also <a class="reference external" href="../../../install.html#parallelization">this section</a> on
+how to specify the number of threads to use for parallelization.</p>
 <p>The example presented here is derived from the Wikipedia page on neighbor joining
 <a class="reference internal" href="#r7def033fcc8e-3" id="id3">[3]</a>.</p>
 <p class="rubric">References</p>
@@ -887,11 +963,11 @@ those taxa. This is returned as a TreeNode object.</p>
       </div>
     </a>
     <a class="right-next"
-       href="skbio.tree.gme.html"
+       href="skbio.tree.bionj.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">skbio.tree.gme</p>
+        <p class="prev-next-title">skbio.tree.bionj</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
