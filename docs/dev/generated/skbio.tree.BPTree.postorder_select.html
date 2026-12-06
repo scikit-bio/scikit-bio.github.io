@@ -5,7 +5,7 @@
 
   <head>
     <meta charset="utf-8" />
-    <meta name="description" content="Index of the node with a given postorder rank." />
+    <meta name="description" content="Position of the node with a given postorder rank." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>skbio.tree.BPTree.postorder_select &#8212; scikit-bio 0.7.5-dev documentation</title>
@@ -784,8 +784,8 @@
 <h1>skbio.tree.BPTree.postorder_select<a class="headerlink" href="#skbio-tree-bptree-postorder-select" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="skbio.tree.BPTree.postorder_select">
-<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">postorder_select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1146"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.postorder_select" title="Link to this definition">#</a></dt>
-<dd><p>Index of the node with a given postorder rank.</p>
+<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">postorder_select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1167"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.postorder_select" title="Link to this definition">#</a></dt>
+<dd><p>Position of the node with a given postorder rank.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -796,7 +796,7 @@ root).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>int</dt><dd><p>Index of the node whose postorder rank is <code class="docutils literal notranslate"><span class="pre">k</span></code>, or -1 if <code class="docutils literal notranslate"><span class="pre">k</span></code> is
+<dt>int</dt><dd><p>Position of the node whose postorder rank is <code class="docutils literal notranslate"><span class="pre">k</span></code>, or -1 if <code class="docutils literal notranslate"><span class="pre">k</span></code> is
 not a rank of this tree.</p>
 </dd>
 </dl>
@@ -810,8 +810,8 @@ not a rank of this tree.</p>
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>The inverse of <a class="reference internal" href="skbio.tree.BPTree.postorder_rank.html#skbio.tree.BPTree.postorder_rank" title="skbio.tree.BPTree.postorder_rank"><code class="xref py py-meth docutils literal notranslate"><span class="pre">postorder_rank</span></code></a>. Returns an integer index into
-the parentheses bit array, not a node object.
+<p>The inverse of <a class="reference internal" href="skbio.tree.BPTree.postorder_rank.html#skbio.tree.BPTree.postorder_rank" title="skbio.tree.BPTree.postorder_rank"><code class="xref py py-meth docutils literal notranslate"><span class="pre">postorder_rank</span></code></a>. Returns a position, not a node
+object.
 <a class="reference internal" href="skbio.tree.TreeNode.postorder.html#skbio.tree.TreeNode.postorder" title="skbio.tree.TreeNode.postorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">postorder</span></code></a> yields the nodes in this order.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">BPTree</span>

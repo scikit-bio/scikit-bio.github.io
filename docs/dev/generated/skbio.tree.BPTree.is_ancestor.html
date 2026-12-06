@@ -784,26 +784,29 @@
 <h1>skbio.tree.BPTree.is_ancestor<a class="headerlink" href="#skbio-tree-bptree-is-ancestor" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="skbio.tree.BPTree.is_ancestor">
-<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">is_ancestor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1186"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.is_ancestor" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">BPTree.</span></span><span class="sig-name descname"><span class="pre">is_ancestor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/bp/_bp.py#L1207"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.BPTree.is_ancestor" title="Link to this definition">#</a></dt>
 <dd><p>Whether a node is an ancestor of another node.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>A node index</p>
+<dt><strong>i</strong><span class="classifier">int</span></dt><dd><p>Position of the possible ancestor. Either parenthesis of a node
+names it.</p>
 </dd>
-<dt><strong>j</strong><span class="classifier">int</span></dt><dd><p>A node index</p>
+<dt><strong>j</strong><span class="classifier">int</span></dt><dd><p>Position of the possible descendant. Either parenthesis of a node
+names it.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>bool</dt><dd><p>True if i is an ancestor of j, False otherwise.</p>
+<dt>bool</dt><dd><p>True if node <code class="docutils literal notranslate"><span class="pre">i</span></code> is an ancestor of node <code class="docutils literal notranslate"><span class="pre">j</span></code>, False otherwise.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>False is returned if i == j. A node cannot be an ancestor of itself.</p>
+<p>False is returned if <code class="docutils literal notranslate"><span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">j</span></code> are the same node. A node cannot
+be an ancestor of itself.</p>
 </dd></dl>
 
 </section>
