@@ -657,6 +657,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="generated/skbio.get_config.html">skbio.get_config</a></li>
 <li class="toctree-l1"><a class="reference internal" href="generated/skbio.set_config.html">skbio.set_config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/skbio.config_context.html">skbio.config_context</a></li>
 </ul>
 </div>
 </nav></div>
@@ -726,7 +727,10 @@ scikit-bio functionalities.</p>
 <td><p>Get one or all current scikit-bio configuration values.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/skbio.set_config.html#skbio.set_config" title="skbio.set_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_config</span></code></a></p></td>
-<td><p>Set a scikit-bio configuration option.</p></td>
+<td><p>Set a global scikit-bio configuration option.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/skbio.config_context.html#skbio.config_context" title="skbio.config_context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">config_context</span></code></a></p></td>
+<td><p>Context manager to temporarily set configuration options in a <code class="docutils literal notranslate"><span class="pre">with</span></code> block.</p></td>
 </tr>
 </tbody>
 </table>
@@ -745,29 +749,85 @@ scikit-bio functionalities.</p>
 <p><span class="versionmodified changed">Changed in version 0.7.4: </span>Added option <code class="docutils literal notranslate"><span class="pre">compute_engine</span></code>.</p>
 </div>
 </section>
-<section id="how-to-configure">
-<h2>How to configure<a class="headerlink" href="#how-to-configure" title="Link to this heading">#</a></h2>
-<p>Settings apply to the current Python session and are not saved between sessions.
-Explicit function parameters override the corresponding global setting. Passing
-None uses that setting. Only functions supporting an option are affected. Inspect
-all current settings with <code class="docutils literal notranslate"><span class="pre">get_config()</span></code>, or one with <code class="docutils literal notranslate"><span class="pre">get_config(option)</span></code>.
-The returned dictionary is a copy.</p>
-<p>The following example gets and sets the <a class="reference internal" href="performance.html#compute-engines"><span class="std std-ref">compute engine</span></a>.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_config</span><span class="p">,</span> <span class="n">set_config</span>
+<section id="tutorial">
+<h2>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading">#</a></h2>
+<section id="inspecting-and-changing-global-options">
+<h3>Inspecting and changing global options<a class="headerlink" href="#inspecting-and-changing-global-options" title="Link to this heading">#</a></h3>
+<p>Inspect all current options with <a class="reference internal" href="generated/skbio.get_config.html#skbio.get_config" title="skbio.get_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_config</span></code></a>, or query a single option by name.
+The returned dictionary is a copy, so modifying it does not change scikit-bio’s
+configuration.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_config</span><span class="p">,</span> <span class="n">set_config</span><span class="p">,</span> <span class="n">config_context</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">get_config</span><span class="p">())</span>
+<span class="go">['compute_engine', 'table_output']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">get_config</span><span class="p">(</span><span class="s1">'table_output'</span><span class="p">)</span>
+<span class="go">'pandas'</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">option</span> <span class="o">=</span> <span class="s1">'compute_engine'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">previous</span> <span class="o">=</span> <span class="n">get_config</span><span class="p">(</span><span class="n">option</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">set_config</span><span class="p">(</span><span class="n">option</span><span class="p">,</span> <span class="s1">'fast'</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">get_config</span><span class="p">(</span><span class="n">option</span><span class="p">)</span>
-<span class="go">'fast'</span>
+<p>Use <a class="reference internal" href="generated/skbio.set_config.html#skbio.set_config" title="skbio.set_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_config</span></code></a> to change an option globally for the rest of the Python session.
+Settings are not saved between sessions, and only functions that support a given option
+are affected. For example, <a class="reference internal" href="generated/skbio.stats.ordination.pcoa.html#skbio.stats.ordination.pcoa" title="skbio.stats.ordination.pcoa"><code class="xref py py-func docutils literal notranslate"><span class="pre">pcoa</span></code></a> returns coordinates as
+a pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> by default, but switching <code class="docutils literal notranslate"><span class="pre">table_output</span></code> to <code class="docutils literal notranslate"><span class="pre">'numpy'</span></code> makes
+it return a NumPy array instead:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistanceMatrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">skbio.stats.ordination</span><span class="w"> </span><span class="kn">import</span> <span class="n">pcoa</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dm</span> <span class="o">=</span> <span class="n">DistanceMatrix</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]],</span>
+<span class="gp">... </span>    <span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="s1">'s1'</span><span class="p">,</span> <span class="s1">'s2'</span><span class="p">,</span> <span class="s1">'s3'</span><span class="p">],</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">pcoa</span><span class="p">(</span><span class="n">dm</span><span class="p">)</span><span class="o">.</span><span class="n">samples</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'DataFrame'</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_config</span><span class="p">(</span><span class="n">option</span><span class="p">,</span> <span class="n">previous</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">get_config</span><span class="p">(</span><span class="n">option</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_config</span><span class="p">(</span><span class="s1">'table_output'</span><span class="p">,</span> <span class="s1">'numpy'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">pcoa</span><span class="p">(</span><span class="n">dm</span><span class="p">)</span><span class="o">.</span><span class="n">samples</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'ndarray'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_config</span><span class="p">(</span><span class="s1">'table_output'</span><span class="p">,</span> <span class="s1">'pandas'</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="temporary-overrides-with-a-context-manager">
+<h3>Temporary overrides with a context manager<a class="headerlink" href="#temporary-overrides-with-a-context-manager" title="Link to this heading">#</a></h3>
+<p>Often you only want a different setting for part of a workflow—without changing the
+global configuration for the rest of your code. Use <a class="reference internal" href="generated/skbio.config_context.html#skbio.config_context" title="skbio.config_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">config_context</span></code></a> in a
+<code class="docutils literal notranslate"><span class="pre">with</span></code> statement to temporarily override one or more options. Once the block exits
+(normally or via an exception), the previous values are automatically restored:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">config_context</span><span class="p">(</span><span class="n">table_output</span><span class="o">=</span><span class="s1">'numpy'</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">pcoa</span><span class="p">(</span><span class="n">dm</span><span class="p">)</span><span class="o">.</span><span class="n">samples</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="go">ndarray</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">pcoa</span><span class="p">(</span><span class="n">dm</span><span class="p">)</span><span class="o">.</span><span class="n">samples</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'DataFrame'</span>
+</pre></div>
+</div>
+<p>Context blocks can be nested, with inner blocks inheriting outer overrides and
+restoring them on exit. Overrides are isolated across Python threads and
+asynchronous tasks, so concurrent code can use different configurations safely
+without interfering with each other.</p>
+</section>
+<section id="option-priority">
+<h3>Option priority<a class="headerlink" href="#option-priority" title="Link to this heading">#</a></h3>
+<p>When an option is set in more than one place, the more specific setting takes
+priority (from highest to lowest):</p>
+<ol class="arabic simple">
+<li><p>Explicit function argument (when not <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+<li><p>Temporary setting from <a class="reference internal" href="generated/skbio.config_context.html#skbio.config_context" title="skbio.config_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">config_context</span></code></a></p></li>
+<li><p>Global setting from <a class="reference internal" href="generated/skbio.set_config.html#skbio.set_config" title="skbio.set_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_config</span></code></a></p></li>
+<li><p>Built-in default</p></li>
+</ol>
+<p>For instance, passing <code class="docutils literal notranslate"><span class="pre">engine='cython'</span></code> directly to a function always overrides
+<code class="docutils literal notranslate"><span class="pre">compute_engine</span></code> set via <a class="reference internal" href="generated/skbio.config_context.html#skbio.config_context" title="skbio.config_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">config_context</span></code></a> or <a class="reference internal" href="generated/skbio.set_config.html#skbio.set_config" title="skbio.set_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_config</span></code></a>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">config_context</span><span class="p">(</span><span class="n">compute_engine</span><span class="o">=</span><span class="s1">'fast'</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">get_config</span><span class="p">(</span><span class="s1">'compute_engine'</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="n">res</span> <span class="o">=</span> <span class="n">pcoa</span><span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s1">'cython'</span><span class="p">)</span>
+<span class="go">fast</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">get_config</span><span class="p">(</span><span class="s1">'compute_engine'</span><span class="p">)</span>
 <span class="go">'cython'</span>
 </pre></div>
 </div>
+<p>Note that calling <a class="reference internal" href="generated/skbio.set_config.html#skbio.set_config" title="skbio.set_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_config</span></code></a> inside a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">config_context(...)</span></code> block still
+updates the global setting. Any option currently overridden by the active context
+remains masked until the block exits, while other options reflect the change
+immediately.</p>
+</section>
 </section>
 </section>
 
@@ -820,7 +880,12 @@ The returned dictionary is a copy.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#available-options">Available options</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-configure">How to configure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tutorial">Tutorial</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-and-changing-global-options">Inspecting and changing global options</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temporary-overrides-with-a-context-manager">Temporary overrides with a context manager</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-priority">Option priority</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

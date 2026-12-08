@@ -656,6 +656,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">skbio.get_config</a></li>
 <li class="toctree-l1"><a class="reference internal" href="skbio.set_config.html">skbio.set_config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skbio.config_context.html">skbio.config_context</a></li>
 </ul>
 </div>
 </nav></div>
@@ -720,13 +721,13 @@
 <h1>skbio.get_config<a class="headerlink" href="#skbio-get-config" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="skbio.get_config">
-<span class="sig-prename descclassname"><span class="pre">skbio.</span></span><span class="sig-name descname"><span class="pre">get_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">option</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/_config.py#L136"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.get_config" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">skbio.</span></span><span class="sig-name descname"><span class="pre">get_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">option</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/_config.py#L217"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.get_config" title="Link to this definition">#</a></dt>
 <dd><p>Get one or all current scikit-bio configuration values.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
 <dt><strong>option</strong><span class="classifier">str or None, optional</span></dt><dd><p>Option to inspect. See <a class="reference internal" href="../config.html#configuration"><span class="std std-ref">available options</span></a>. If None
-(default), return all options.</p>
+(default), return all current options.</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.7.4: </span>Can be omitted to return all options.</p>
 </div>
@@ -735,8 +736,10 @@
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>str or dict of str to str</dt><dd><p>Current value, or a copy of all current values keyed by option name.
-Changing the returned dictionary does not change configuration.</p>
+<dt>Any or dict of str to Any</dt><dd><p>Current value for <code class="docutils literal notranslate"><span class="pre">option</span></code> (reflecting any active
+<a class="reference internal" href="skbio.config_context.html#skbio.config_context" title="skbio.config_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">config_context</span></code></a> override, otherwise the global setting), or a
+new dictionary of all current values keyed by option name. Changing
+the returned dictionary does not change configuration.</p>
 </dd>
 </dl>
 </dd>
@@ -751,6 +754,7 @@ Changing the returned dictionary does not change configuration.</p>
 <p class="admonition-title">See also</p>
 <dl class="simple">
 <dt><a class="reference internal" href="skbio.set_config.html#skbio.set_config" title="skbio.set_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_config</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="skbio.config_context.html#skbio.config_context" title="skbio.config_context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">config_context</span></code></a></dt><dd></dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
