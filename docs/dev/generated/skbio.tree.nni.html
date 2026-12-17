@@ -743,7 +743,7 @@
 <h1>skbio.tree.nni<a class="headerlink" href="#skbio-tree-nni" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="skbio.tree.nni">
-<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">nni</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tree</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balanced</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L417"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.nni" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">nni</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tree</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balanced</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L457"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.nni" title="Link to this definition">#</a></dt>
 <dd><p>Perform nearest neighbor interchange (NNI) to improve a phylogenetic tree.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.2.</span></p>
@@ -751,12 +751,19 @@
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.6.3: </span>Computational efficiency significantly improved.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 0.7.5: </span>Memory usage halved via condensed average distance matrix, computational
+efficiency significantly improved, and parallelization enabled by default.</p>
+</div>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
 <dt><strong>tree</strong><span class="classifier"><a class="reference internal" href="skbio.tree.TreeNode.html#skbio.tree.TreeNode" title="skbio.tree.TreeNode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TreeNode</span></code></a></span></dt><dd><p>Input phylogenetic tree to be rearranged.</p>
 </dd>
-<dt><strong>dm</strong><span class="classifier"><a class="reference internal" href="skbio.stats.distance.DistanceMatrix.html#skbio.stats.distance.DistanceMatrix" title="skbio.stats.distance.DistanceMatrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistanceMatrix</span></code></a></span></dt><dd><p>Input distance matrix containing distances between taxa.</p>
+<dt><strong>dm</strong><span class="classifier"><a class="reference internal" href="skbio.stats.distance.DistanceMatrix.html#skbio.stats.distance.DistanceMatrix" title="skbio.stats.distance.DistanceMatrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistanceMatrix</span></code></a></span></dt><dd><p>Input distance matrix containing distances between taxa. If <code class="docutils literal notranslate"><span class="pre">dm</span></code> is
+Fortran-contiguous, its transpose is used as a zero-copy C-contiguous view. If
+<code class="docutils literal notranslate"><span class="pre">dm</span></code> is stored in condensed form or has non-contiguous strides, a redundant
+C-contiguous copy is created automatically.</p>
 </dd>
 <dt><strong>balanced</strong><span class="classifier">bool, optional</span></dt><dd><p>Use the OLS framework (False) or the balanced framework (True, default).</p>
 </dd>
@@ -787,7 +794,7 @@ former is more scalable than the latter.</p>
 <p>The FastNNI and BNNI algorithms are mathematically equivalent to the “NNI_OLS”
 and “NNI_BalME” methods provided by the FastME program <a class="reference internal" href="#r2d0c0545a225-2" id="id2">[2]</a>, respectively. This
 function was implemented following the original paper <a class="reference internal" href="#r2d0c0545a225-1" id="id3">[1]</a>, and there is no
-guarantee that it will precisely mirror FastME’s output. Although in practices
+guarantee that it will precisely mirror FastME’s output. Although in practice
 it usually generates identical or equally optimal trees as FastME does.</p>
 </div>
 <p>The set of taxa in the tree (accessible via <a class="reference internal" href="skbio.tree.TreeNode.subset.html#skbio.tree.TreeNode.subset" title="skbio.tree.TreeNode.subset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">subset</span></code></a>) must match
@@ -807,6 +814,20 @@ by this function. One needs to reroot the tree in such a case.</p>
 a child of the root node. Branch lengths are assigned according to the framework of
 choice. See also <a class="reference internal" href="skbio.tree.nj.html#skbio.tree.nj" title="skbio.tree.nj"><code class="xref py py-func docutils literal notranslate"><span class="pre">nj</span></code></a> regarding rooting an unrooted tree and dealing with
 potential negative branch lengths.</p>
+<p><strong>Parallelization</strong></p>
+<p>This function utilizes parallelization to improve efficiency. By default, it runs
+in parallel when the input tree has at least 500 taxa, a threshold that can be
+modified by setting the hidden parameter <code class="docutils literal notranslate"><span class="pre">parallel</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">parallel=100</span></code>).
+Setting it to <code class="docutils literal notranslate"><span class="pre">True</span></code> always enables parallelization regardless of tree size.
+Setting it to <code class="docutils literal notranslate"><span class="pre">False</span></code> disables parallelization completely. See also
+<a class="reference external" href="../../../install.html#parallelization">this section</a> on how to specify
+the number of threads to use for parallelization.</p>
+<p><strong>Floating-point precision</strong></p>
+<p>This algorithm natively supports float32 and float64 calculations without casting.
+The former has half memory cost and faster runtime compared to the latter, at the
+cost of reduced precision. To control the floating-point precision, supply a
+distance matrix of the desired type (e.g.,
+<code class="docutils literal notranslate"><span class="pre">nni(tree,</span> <span class="pre">DistanceMatrix.read(file,</span> <span class="pre">dtype='float32'))</span></code>).</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r2d0c0545a225-1" role="doc-biblioentry">
@@ -852,7 +873,7 @@ not required.</p>
 <span class="go">          \-pig</span>
 </pre></div>
 </div>
-<p>Perform nearest neighbor interchange (NNI). This will rearrange tree topolgy to
+<p>Perform nearest neighbor interchange (NNI). This will rearrange tree topology to
 better approach the minimum evolution criterion.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tree</span> <span class="o">=</span> <span class="n">nni</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">dm</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">tree</span><span class="o">.</span><span class="n">ascii_art</span><span class="p">())</span>

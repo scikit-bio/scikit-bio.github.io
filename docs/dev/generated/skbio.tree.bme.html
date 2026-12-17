@@ -744,7 +744,7 @@
 <h1>skbio.tree.bme<a class="headerlink" href="#skbio-tree-bme" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="skbio.tree.bme">
-<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">bme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L274"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.bme" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">bme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L308"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.bme" title="Link to this definition">#</a></dt>
 <dd><p>Perform balanced minimum evolution (BME) for phylogenetic reconstruction.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.3.</span></p>
@@ -753,10 +753,17 @@
 <p><span class="versionmodified changed">Changed in version 0.7.3: </span>Computational efficiency significantly improved. Parallelization is enabled by
 default.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 0.7.5: </span>Memory usage halved via condensed average distance matrix and computational
+efficiency further improved.</p>
+</div>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>dm</strong><span class="classifier"><a class="reference internal" href="skbio.stats.distance.DistanceMatrix.html#skbio.stats.distance.DistanceMatrix" title="skbio.stats.distance.DistanceMatrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistanceMatrix</span></code></a></span></dt><dd><p>Input distance matrix containing distances between taxa.</p>
+<dt><strong>dm</strong><span class="classifier"><a class="reference internal" href="skbio.stats.distance.DistanceMatrix.html#skbio.stats.distance.DistanceMatrix" title="skbio.stats.distance.DistanceMatrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistanceMatrix</span></code></a></span></dt><dd><p>Input distance matrix containing distances between taxa. If <code class="docutils literal notranslate"><span class="pre">dm</span></code> is
+Fortran-contiguous, its transpose is used as a zero-copy C-contiguous view. If
+<code class="docutils literal notranslate"><span class="pre">dm</span></code> is stored in condensed form or has non-contiguous strides, a redundant
+C-contiguous copy is created automatically.</p>
 </dd>
 <dt><strong>neg_as_zero</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), convert negative branch lengths into zeros.</p>
 </dd>
@@ -798,14 +805,14 @@ its space complexity is <em>O</em>(<em>n</em><sup>2</sup>).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This function was implemented following the original paper <a class="reference internal" href="#r24fbe14e2594-1" id="id5">[1]</a>. It is not
-guaranteed that it will precisely mirror FastME’s output. Although in practices
+guaranteed that it will precisely mirror FastME’s output. Although in practice
 it usually generates identical or equally optimal phylogenetic trees as FastME
 does.</p>
 </div>
 <p>BME generates an unrooted tree with variable tip heights and potentially some
 negative branch lengths. The first taxon in the distance matrix is always placed as
 a child of the root node. See the notes of <a class="reference internal" href="skbio.tree.nj.html#skbio.tree.nj" title="skbio.tree.nj"><code class="xref py py-func docutils literal notranslate"><span class="pre">nj</span></code></a> for how to deal with unrooted
-trees and negative branch lengths..</p>
+trees and negative branch lengths.</p>
 <p>A BME-generated tree may be further improved by executing the BNNI algorithm
 implemented in <a class="reference internal" href="skbio.tree.nni.html#skbio.tree.nni" title="skbio.tree.nni"><code class="xref py py-func docutils literal notranslate"><span class="pre">nni</span></code></a> (with <code class="docutils literal notranslate"><span class="pre">balanced=True</span></code>).</p>
 <p><strong>Parallelization</strong></p>
@@ -858,7 +865,7 @@ human, monkey, pig, rat, and chicken.</p>
 <span class="gp">... </span>                    <span class="p">[</span><span class="s1">'human'</span><span class="p">,</span><span class="s1">'monkey'</span><span class="p">,</span><span class="s1">'pig'</span><span class="p">,</span><span class="s1">'rat'</span><span class="p">,</span><span class="s1">'chicken'</span><span class="p">])</span>
 </pre></div>
 </div>
-<p>Perform Balanced Minimum Evoltuion (BME) and construct the minimum evolution tree
+<p>Perform Balanced Minimum Evolution (BME) and construct the minimum evolution tree
 representing the relationship between those taxa. This is returned as a TreeNode
 object.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tree</span> <span class="o">=</span> <span class="n">bme</span><span class="p">(</span><span class="n">dm</span><span class="p">)</span>
