@@ -78,7 +78,7 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="skbio.tree.rf_dists" href="skbio.tree.rf_dists.html" />
+    <link rel="next" title="skbio.tree.spr" href="skbio.tree.spr.html" />
     <link rel="prev" title="skbio.tree.bme" href="skbio.tree.bme.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -665,6 +665,7 @@
 </ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">skbio.tree.nni</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skbio.tree.spr.html">skbio.tree.spr</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="skbio.tree.rf_dists.html">skbio.tree.rf_dists</a></li>
@@ -743,7 +744,7 @@
 <h1>skbio.tree.nni<a class="headerlink" href="#skbio-tree-nni" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="skbio.tree.nni">
-<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">nni</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tree</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balanced</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L457"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.nni" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">nni</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tree</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balanced</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-07</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L485"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.nni" title="Link to this definition">#</a></dt>
 <dd><p>Perform nearest neighbor interchange (NNI) to improve a phylogenetic tree.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.2.</span></p>
@@ -753,7 +754,8 @@
 </div>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.7.5: </span>Memory usage halved via condensed average distance matrix, computational
-efficiency significantly improved, and parallelization enabled by default.</p>
+efficiency significantly improved, parallelization enabled by default, and
+convergence tolerance <code class="docutils literal notranslate"><span class="pre">tol</span></code> added.</p>
 </div>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -769,6 +771,10 @@ C-contiguous copy is created automatically.</p>
 </dd>
 <dt><strong>neg_as_zero</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), convert negative branch lengths into zeros.</p>
 </dd>
+<dt><strong>tol</strong><span class="classifier">float, optional</span></dt><dd><p>Convergence tolerance (default: <code class="docutils literal notranslate"><span class="pre">1e-7</span></code>). Swaps are performed while the
+best candidate swap reduces total tree length by more than <code class="docutils literal notranslate"><span class="pre">tol</span></code>. Must be
+non-negative.</p>
+</dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -778,22 +784,33 @@ C-contiguous copy is created automatically.</p>
 </dl>
 </dd>
 </dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="skbio.tree.spr.html#skbio.tree.spr" title="skbio.tree.spr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spr</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bme</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="skbio.tree.gme.html#skbio.tree.gme" title="skbio.tree.gme"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gme</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="skbio.tree.nj.html#skbio.tree.nj" title="skbio.tree.nj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nj</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="skbio.tree.bionj.html#skbio.tree.bionj" title="skbio.tree.bionj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bionj</span></code></a></dt><dd></dd>
+</dl>
+</div>
 <p class="rubric">Notes</p>
 <p>Nearest neighbor interchange (NNI) is a method for tree rearrangement aiming at
 optimizing a given tree topology according to certain criteria. It iteratively
 swaps neighboring branches that could result in a better tree, until no such swaps
 remain in the optimized tree.</p>
 <p>This function performs NNI for the minimum evolution (ME) problem on phylogenetic
-trees. The implementation is based on <a class="reference internal" href="#r2d0c0545a225-1" id="id1">[1]</a>. Two versions of the method are
-provided: the FastNNI algorithm (<code class="docutils literal notranslate"><span class="pre">balanced=False</span></code>) based on an ordinary least
-squares (OLS) framework (see also <a class="reference internal" href="skbio.tree.gme.html#skbio.tree.gme" title="skbio.tree.gme"><code class="xref py py-func docutils literal notranslate"><span class="pre">gme</span></code></a>) and the BNNI algorithm
-(<code class="docutils literal notranslate"><span class="pre">balanced=True</span></code>) based on a balanced framework (see also <a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-func docutils literal notranslate"><span class="pre">bme</span></code></a>). The
-former is more scalable than the latter.</p>
+trees. The implementation is based on <a class="reference internal" href="#r2d0c0545a225-1" id="id1">[1]</a> and shares the flattened tree array data
+structure and optimization framework described for <a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-func docutils literal notranslate"><span class="pre">bme</span></code></a> in <a class="reference internal" href="#r2d0c0545a225-3" id="id2">[3]</a>. Two versions
+of the method are provided: the FastNNI algorithm (<code class="docutils literal notranslate"><span class="pre">balanced=False</span></code>) based on an
+ordinary least squares (OLS) framework (see also <a class="reference internal" href="skbio.tree.gme.html#skbio.tree.gme" title="skbio.tree.gme"><code class="xref py py-func docutils literal notranslate"><span class="pre">gme</span></code></a>) and the BNNI
+algorithm (<code class="docutils literal notranslate"><span class="pre">balanced=True</span></code>) based on a balanced framework (see also <a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-func docutils literal notranslate"><span class="pre">bme</span></code></a>).
+The former is more scalable than the latter.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The FastNNI and BNNI algorithms are mathematically equivalent to the “NNI_OLS”
-and “NNI_BalME” methods provided by the FastME program <a class="reference internal" href="#r2d0c0545a225-2" id="id2">[2]</a>, respectively. This
-function was implemented following the original paper <a class="reference internal" href="#r2d0c0545a225-1" id="id3">[1]</a>, and there is no
+and “NNI_BalME” methods provided by the FastME program <a class="reference internal" href="#r2d0c0545a225-2" id="id3">[2]</a>, respectively. This
+function was implemented following the original paper <a class="reference internal" href="#r2d0c0545a225-1" id="id4">[1]</a>, and there is no
 guarantee that it will precisely mirror FastME’s output. Although in practice
 it usually generates identical or equally optimal trees as FastME does.</p>
 </div>
@@ -832,16 +849,21 @@ distance matrix of the desired type (e.g.,
 <div role="list" class="citation-list">
 <div class="citation" id="r2d0c0545a225-1" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id3">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
 <p>Desper, R., &amp; Gascuel, O. (2002). Fast and accurate phylogeny reconstruction
 algorithms based on the minimum-evolution principle. J Comput Biol, 9(5),
 687-705.</p>
 </div>
 <div class="citation" id="r2d0c0545a225-2" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
 <p>Lefort, V., Desper, R., &amp; Gascuel, O. (2015). FastME 2.0: a comprehensive,
 accurate, and fast distance-based phylogeny inference program. Mol Biol Evol,
 32(10), 2798-2800.</p>
+</div>
+<div class="citation" id="r2d0c0545a225-3" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">3</a><span class="fn-bracket">]</span></span>
+<p>Tapo, C., &amp; Zhu, Q. (2026). Parallel and scalable balanced minimum evolution
+algorithm for large-scale phylogenetic inference. GigaScience, 15, giag107.</p>
 </div>
 </div>
 <p class="rubric">Examples</p>
@@ -919,11 +941,11 @@ tree.</p>
       </div>
     </a>
     <a class="right-next"
-       href="skbio.tree.rf_dists.html"
+       href="skbio.tree.spr.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">skbio.tree.rf_dists</p>
+        <p class="prev-next-title">skbio.tree.spr</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -666,6 +666,7 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="skbio.tree.nni.html">skbio.tree.nni</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skbio.tree.spr.html">skbio.tree.spr</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="skbio.tree.rf_dists.html">skbio.tree.rf_dists</a></li>
@@ -744,7 +745,7 @@
 <h1>skbio.tree.bme<a class="headerlink" href="#skbio-tree-bme" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="skbio.tree.bme">
-<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">bme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L308"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.bme" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">bme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L332"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.bme" title="Link to this definition">#</a></dt>
 <dd><p>Perform balanced minimum evolution (BME) for phylogenetic reconstruction.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.3.</span></p>
@@ -781,6 +782,7 @@ C-contiguous copy is created automatically.</p>
 <dl class="simple">
 <dt><a class="reference internal" href="skbio.tree.gme.html#skbio.tree.gme" title="skbio.tree.gme"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gme</span></code></a></dt><dd></dd>
 <dt><a class="reference internal" href="skbio.tree.nni.html#skbio.tree.nni" title="skbio.tree.nni"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nni</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="skbio.tree.spr.html#skbio.tree.spr" title="skbio.tree.spr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spr</span></code></a></dt><dd></dd>
 <dt><a class="reference internal" href="skbio.tree.nj.html#skbio.tree.nj" title="skbio.tree.nj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nj</span></code></a></dt><dd></dd>
 </dl>
 </div>
@@ -795,16 +797,16 @@ BME problem aims to find a tree topology that minimizes the balanced tree length
 <p>In which <span class="math notranslate nohighlight">\(d_{i,j}\)</span> is the distance between each pair of taxa <span class="math notranslate nohighlight">\(i\)</span> and
 <span class="math notranslate nohighlight">\(j\)</span> in the input distance matrix. <span class="math notranslate nohighlight">\(p_{i,j}(T)\)</span> is the number of
 branches along the path connecting the two taxa in the output tree <span class="math notranslate nohighlight">\(T\)</span>.</p>
-<p>This function is an improved implementation of the original BME algorithm described
-in <a class="reference internal" href="#r24fbe14e2594-1" id="id3">[1]</a>. It is an additive heuristic algorithm that iteratively grows a tree by
-inserting taxa while minimizing the balanced tree length at each step. This process
-is similar to GME, but uses the balanced framework. It is mathematically equivalent
-to the “TaxAdd_BalME” method provided by FastME <a class="reference internal" href="#r24fbe14e2594-3" id="id4">[3]</a>. It has an average case time
-complexity of <em>O</em>(<em>n</em><sup>2</sup> log(<em>n</em>)) and a worst case of <em>O</em>(<em>n</em><sup>3</sup>), and
-its space complexity is <em>O</em>(<em>n</em><sup>2</sup>).</p>
+<p>This function is a redesigned, parallel implementation <a class="reference internal" href="#r24fbe14e2594-4" id="id3">[4]</a> of the original BME
+algorithm described in <a class="reference internal" href="#r24fbe14e2594-1" id="id4">[1]</a>. It is an additive heuristic algorithm that iteratively
+grows a tree by inserting taxa while minimizing the balanced tree length at each
+step. This process is similar to GME, but uses the balanced framework. It is
+mathematically equivalent to the “TaxAdd_BalME” method provided by FastME <a class="reference internal" href="#r24fbe14e2594-3" id="id5">[3]</a>. It
+has an average case time complexity of <em>O</em>(<em>n</em><sup>2</sup> log(<em>n</em>)) and a worst case
+of <em>O</em>(<em>n</em><sup>3</sup>), and its space complexity is <em>O</em>(<em>n</em><sup>2</sup>).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This function was implemented following the original paper <a class="reference internal" href="#r24fbe14e2594-1" id="id5">[1]</a>. It is not
+<p>This function was implemented following the original paper <a class="reference internal" href="#r24fbe14e2594-1" id="id6">[1]</a>. It is not
 guaranteed that it will precisely mirror FastME’s output. Although in practice
 it usually generates identical or equally optimal phylogenetic trees as FastME
 does.</p>
@@ -833,7 +835,7 @@ simply supply a distance matrix of the desired type (e.g.,
 <div role="list" class="citation-list">
 <div class="citation" id="r24fbe14e2594-1" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id3">2</a>,<a role="doc-backlink" href="#id5">3</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id4">2</a>,<a role="doc-backlink" href="#id6">3</a>)</span>
 <p>Desper, R., &amp; Gascuel, O. (2002). Fast and accurate phylogeny reconstruction
 algorithms based on the minimum-evolution principle. J Comput Biol, 9(5),
 687-705.</p>
@@ -844,10 +846,15 @@ algorithms based on the minimum-evolution principle. J Comput Biol, 9(5),
 matrix. J Mol Evol, 51, 41-47.</p>
 </div>
 <div class="citation" id="r24fbe14e2594-3" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">3</a><span class="fn-bracket">]</span></span>
 <p>Lefort, V., Desper, R., &amp; Gascuel, O. (2015). FastME 2.0: a comprehensive,
 accurate, and fast distance-based phylogeny inference program. Mol Biol Evol,
 32(10), 2798-2800.</p>
+</div>
+<div class="citation" id="r24fbe14e2594-4" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">4</a><span class="fn-bracket">]</span></span>
+<p>Tapo, C., &amp; Zhu, Q. (2026). Parallel and scalable balanced minimum evolution
+algorithm for large-scale phylogenetic inference. GigaScience, 15, giag107.</p>
 </div>
 </div>
 <p class="rubric">Examples</p>

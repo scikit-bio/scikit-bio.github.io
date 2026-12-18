@@ -665,6 +665,7 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="skbio.tree.nni.html">skbio.tree.nni</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skbio.tree.spr.html">skbio.tree.spr</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="skbio.tree.rf_dists.html">skbio.tree.rf_dists</a></li>
@@ -743,7 +744,7 @@
 <h1>skbio.tree.gme<a class="headerlink" href="#skbio-tree-gme" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="skbio.tree.gme">
-<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">gme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.gme" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">skbio.tree.</span></span><span class="sig-name descname"><span class="pre">gme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_as_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scikit-bio/scikit-bio/blob/main/skbio/tree/_me.py#L182"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#skbio.tree.gme" title="Link to this definition">#</a></dt>
 <dd><p>Perform greedy minimum evolution (GME) for phylogenetic reconstruction.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.6.2.</span></p>
@@ -778,6 +779,7 @@ C-contiguous copy is created automatically.</p>
 <dl class="simple">
 <dt><a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bme</span></code></a></dt><dd></dd>
 <dt><a class="reference internal" href="skbio.tree.nni.html#skbio.tree.nni" title="skbio.tree.nni"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nni</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="skbio.tree.spr.html#skbio.tree.spr" title="skbio.tree.spr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spr</span></code></a></dt><dd></dd>
 <dt><a class="reference internal" href="skbio.tree.nj.html#skbio.tree.nj" title="skbio.tree.nj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nj</span></code></a></dt><dd></dd>
 </dl>
 </div>
@@ -805,7 +807,8 @@ it usually generates identical or equally optimal phylogenetic trees as FastME
 does.</p>
 </div>
 <p>A similar but less scalable algorithm using the balanced instead of OLS framework
-is provided in <a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-func docutils literal notranslate"><span class="pre">bme</span></code></a>.</p>
+is provided in <a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-func docutils literal notranslate"><span class="pre">bme</span></code></a>. This implementation shares the flattened tree array
+data structure and parallel optimization design introduced for <a class="reference internal" href="skbio.tree.bme.html#skbio.tree.bme" title="skbio.tree.bme"><code class="xref py py-func docutils literal notranslate"><span class="pre">bme</span></code></a> in <a class="reference internal" href="#rc2fa589661a9-5" id="id6">[5]</a>.</p>
 <p><strong>Parallelization</strong></p>
 <p>This function utilizes parallelization to improve efficiency. By default, it starts
 to parallelize when the tree has grown to 4,000 taxa, a threshold that can be
@@ -846,6 +849,11 @@ Models and estimation procedures. American journal of human genetics,
 <p>Lefort, V., Desper, R., &amp; Gascuel, O. (2015). FastME 2.0: a comprehensive,
 accurate, and fast distance-based phylogeny inference program. Mol Biol Evol,
 32(10), 2798-2800.</p>
+</div>
+<div class="citation" id="rc2fa589661a9-5" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">5</a><span class="fn-bracket">]</span></span>
+<p>Tapo, C., &amp; Zhu, Q. (2026). Parallel and scalable balanced minimum evolution
+algorithm for large-scale phylogenetic inference. GigaScience, 15, giag107.</p>
 </div>
 </div>
 <p class="rubric">Examples</p>
